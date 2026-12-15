@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const af = getAffiliate(slug);
-  if (!af) return { title: "Afiliado" };
+  if (!af) notFound();
   const name = displayName(af);
   return {
     title: `${name} · Patrocinador`,
