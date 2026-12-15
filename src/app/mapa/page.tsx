@@ -17,6 +17,6 @@ export default function MapPage() {
       </ul>
       <p>Borde de −15.000 a +15.000 en X y Z</p>
     </div>
-    <p className={styles.note}>Las construcciones aparecen después de que el servidor guarda los cambios. En zonas sin explorar, el relieve es aproximado. No se muestran jugadores.</p>
+    <p className={styles.note}>El mapa revisa los cambios guardados cada minuto. El relieve es aproximado donde aún no se han generado los chunks. No se muestran jugadores.</p>
   </main>;
 }
