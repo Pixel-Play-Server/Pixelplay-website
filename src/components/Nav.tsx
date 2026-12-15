@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { ServerAddress } from "./ServerAddress";
 
 const pages = [
-  ["/", "Inicio"], ["/conectar/java", "Cómo jugar"], ["/wiki", "Wiki"],
+  ["/", "Inicio"], ["/conectar/java", "Cómo jugar"], ["/mapa", "Mapa"], ["/wiki", "Wiki"],
   ["/blog", "Blog"], ["/patrocinadores", "Patrocinadores"],
 ];
 
