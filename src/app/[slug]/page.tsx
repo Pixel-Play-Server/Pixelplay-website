@@ -69,7 +69,7 @@ export default async function AffiliatePage({ params }: Props) {
         <div className="affiliate-steps panel">
           <h2 className="section-title">Cómo funciona</h2>
           <ol className="affiliate-ol">
-            <li>Copiá la IP y entrá al server (Java o Bedrock).</li>
+            <li>Copia la IP y entra al SMP con el modpack de Java.</li>
             <li>Con ese mismo nick conectado, escribiló abajo y reclamá.</li>
             <li>Listo: Pixel+ por 1 día para vos y para {name}.</li>
           </ol>
@@ -78,9 +78,6 @@ export default async function AffiliatePage({ params }: Props) {
         <div className="panel">
           <h2 className="section-title">IP del server</h2>
           <CopyField value={siteConfig.java.host} label="Copiar IP Java" />
-          <p className="affiliate-bedrock">
-            Bedrock: <strong>{siteConfig.bedrock.host}:{siteConfig.bedrock.port}</strong>
-          </p>
         </div>
 
         <div className="panel">

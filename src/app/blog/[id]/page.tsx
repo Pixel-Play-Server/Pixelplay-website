@@ -29,11 +29,11 @@ export default async function PostPage({
   return (
     <main className="wrap">
       <Link href="/blog" className="back-link">
-        ← Volver al blog
+        Archivo del blog
       </Link>
 
       <article className="panel">
-        <div className="tag" style={{ fontSize: "0.62rem", color: "var(--green)", marginBottom: "0.5rem" }}>
+        <div className="tag" style={{ fontSize: "0.88rem", color: "var(--green)", marginBottom: "0.5rem" }}>
           {post.tag}
         </div>
         <h1 className="page-title" style={{ marginBottom: "0.75rem" }}>

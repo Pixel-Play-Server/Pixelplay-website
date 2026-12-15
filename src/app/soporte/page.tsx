@@ -1,60 +1,20 @@
-import { bedrockAddress, siteConfig } from "@/lib/config";
+import { siteConfig } from "@/lib/config";
+import Link from "next/link";
 
 export const metadata = { title: "Soporte" };
 
 export default function SoportePage() {
-  return (
-    <main className="wrap">
-      <h1 className="page-title">Soporte</h1>
-      <p className="page-sub">¿Problemas para entrar o dudas? Acá te ayudamos.</p>
-
-      <section className="panel">
-        <h2 className="section-title">Contacto</h2>
-        <div className="grid-2">
-          <a className="card" href={siteConfig.discord} target="_blank" rel="noopener noreferrer">
-            <span className="material-symbols-outlined icon-green">chat</span>
-            <h3>Discord</h3>
-            <p>La forma más rápida. Tickets y chat de la comunidad.</p>
-            <span className="cta">discord.pixelplay.gg ↗</span>
-          </a>
-          <a className="card" href="mailto:support@pixelplay.gg">
-            <span className="material-symbols-outlined icon-green">mail</span>
-            <h3>Email</h3>
-            <p>Para consultas formales o reportes.</p>
-            <span className="cta">support@pixelplay.gg</span>
-          </a>
-        </div>
-      </section>
-
-      <section className="panel">
-        <h2 className="section-title">Problemas comunes</h2>
-        <div className="faq-item">
-          <h3>No puedo conectar (Java)</h3>
-          <p>
-            Usá Minecraft <strong>Java</strong>, IP <strong>{siteConfig.java.host}</strong> y versión{" "}
-            {siteConfig.java.versions}.
-          </p>
-        </div>
-        <div className="faq-item">
-          <h3>No puedo conectar (Bedrock)</h3>
-          <p>
-            En servidores agregá <strong>{bedrockAddress()}</strong> o buscá el usuario{" "}
-            <strong>{siteConfig.bedrock.xboxUser}</strong> en amigos/servidores.
-          </p>
-        </div>
-        <div className="faq-item">
-          <h3>“Servidor no disponible”</h3>
-          <p>
-            Puede ser mantenimiento breve. Revisá Discord o probá de nuevo en unos minutos.
-          </p>
-        </div>
-        <div className="faq-item">
-          <h3>Reportar jugador</h3>
-          <p>
-            Ticket en Discord con nick, fecha y capturas. El staff revisa cada caso.
-          </p>
-        </div>
-      </section>
-    </main>
-  );
+  return <main className="bound reading manual">
+    <p className="eyebrow">Comunidad</p>
+    <h1>Soporte</h1>
+    <p className="summary">Para resolver un problema con el juego, incluye tu nombre de Minecraft, la versión del pack y una captura del error. Oculta cualquier dato privado.</p>
+    <div className="actions"><a className="action solid" href={siteConfig.discord}>Abrir Discord</a><a className="text-link" href="mailto:support@pixelplay.gg">support@pixelplay.gg</a></div>
+    <section className="answers">
+      <h2>Antes de abrir un ticket</h2>
+      <details><summary>El servidor no aparece en la lista</summary><p>En Multijugador, prueba «Conexión directa» con <code>{siteConfig.java.host}</code>. Si sigue sin responder, revisa los avisos de mantenimiento en Discord.</p></details>
+      <details><summary>El servidor rechaza mis mods</summary><p>Importa el pack de escritorio en un perfil limpio con Minecraft Java {siteConfig.java.versions} y NeoForge 21.1.248. Comprueba los pasos de <Link href="/conectar/java">instalación</Link> antes de agregar otros mods.</p></details>
+      <details><summary>¿Puedo entrar al SMP con Bedrock?</summary><p>El SMP usa mods de NeoForge y requiere Minecraft Java. Las instrucciones antiguas de Bedrock corresponden a otra modalidad.</p></details>
+      <details><summary>¿Cómo reporto a un jugador?</summary><p>Abre un ticket privado en Discord con el nombre del jugador, la hora aproximada y las capturas de lo ocurrido.</p></details>
+    </section>
+  </main>;
 }
