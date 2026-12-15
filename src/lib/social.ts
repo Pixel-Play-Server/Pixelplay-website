@@ -1,7 +1,7 @@
 import { siteConfig } from "./config";
 
 export const homeTitle = "Pixel Play SMP | Minecraft con mods";
-export const homeDescription = `¿Helkovich o Los Randoms? Arma tu base, construye aeronaves y defiende a tu alianza. Descarga el modpack y entra a ${siteConfig.java.host}.`;
+export const homeDescription = `¿Helkovich o Los Randoms? Arma tu base, construye aeronaves y defiende a tu alianza. Descubre cómo jugar en ${siteConfig.java.host}.`;
 export const socialImage = {
   url: "https://www.pixelplay.gg/smp/pixelplay-smp-v1.jpg",
   width: 1200,

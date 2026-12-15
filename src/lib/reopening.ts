@@ -10,6 +10,7 @@ const release = "https://github.com/Pixel-Play-Server/Pixelplay-website/releases
 const pack = "Pixel-SMP-Lunar-Universal-1.21.1";
 
 export const modpack = {
+  paused: true,
   version: "0.0.15",
   neoForge: "21.1.249",
   modrinth: `${release}/${pack}.mrpack`,

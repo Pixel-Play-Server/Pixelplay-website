@@ -29,7 +29,7 @@ export default function SponsorsPage() {
       <section className="answers">
         <h2>Antes de reclamar</h2>
         <details><summary>¿Qué necesito para usar la invitación?</summary><p>Entra al SMP y mantén la sesión abierta. En la página de tu patrocinador, escribe exactamente el nombre con el que estás jugando. La invitación es para jugadores nuevos y se puede reclamar una vez por cuenta de juego.</p></details>
-        <details><summary>¿Necesito un patrocinador para jugar?</summary><p>Puedes <Link href="/conectar/java">descargar el modpack</Link> y entrar por tu cuenta. El enlace del patrocinador sirve para solicitar el beneficio de Pixel+.</p></details>
+        <details><summary>¿Necesito un patrocinador para jugar?</summary><p>Puedes <Link href="/conectar/java">entrar por tu cuenta</Link>. El enlace del patrocinador sirve para solicitar el beneficio de Pixel+.</p></details>
       </section>
     </main>
   );
