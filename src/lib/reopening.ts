@@ -6,11 +6,11 @@ export const reopening = {
   article: "/blog/reapertura",
 };
 
-const release = "https://github.com/Pixel-Play-Server/Pixelplay-website/releases/download/lunar-universal-1.21.1-0.0.14";
+const release = "https://github.com/Pixel-Play-Server/Pixelplay-website/releases/download/lunar-universal-1.21.1-0.0.15";
 const pack = "Pixel-SMP-Lunar-Universal-1.21.1";
 
 export const modpack = {
-  version: "0.0.14",
+  version: "0.0.15",
   neoForge: "21.1.249",
   modrinth: `${release}/${pack}.mrpack`,
   curseforge: `${release}/${pack}-CurseForge.zip`,
