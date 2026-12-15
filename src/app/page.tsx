@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reopening } from "@/components/Reopening";
 import { modpack, reopening } from "@/lib/reopening";
-import { siteConfig } from "@/lib/config";
 
 export default function HomePage() {
   return (
@@ -13,13 +12,13 @@ export default function HomePage() {
           <h1 className="title-art"><Image src="/smp/pixelplay.png" alt="PixelPlay SMP" width={512} height={512} unoptimized preload /></h1>
           <Reopening />
           <div className="spawn-actions">
-            <a className="game-button" href={modpack.modrinth} download>
+            <a className="game-button" href={modpack.modrinth} download aria-label="Descargar Lunar Universal para Modrinth">
               <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden fill="currentColor"><path d="M6 1h4v6h4v2h-2v2h-2v2H6v-2H4V9H2V7h4zM1 13h2v1h10v-1h2v3H1z"/></svg>
-              Descargar modpack
+              Modrinth (.mrpack)
             </a>
             <Link className="game-button stone" href="/conectar/java">Cómo jugar</Link>
           </div>
-          <p className="pack-note">Java {siteConfig.java.versions} · NeoForge · <a href={modpack.curseforge} download>Descargar para CurseForge</a></p>
+          <p className="pack-note">Lunar Universal · Experimental · <a href={modpack.curseforge} download aria-label="Descargar Lunar Universal para CurseForge">CurseForge (.zip)</a></p>
         </div>
       </section>
       <div className="bulletin">
