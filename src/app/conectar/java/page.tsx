@@ -18,7 +18,7 @@ export default function ConectarJavaPage() {
       <p>El primer inicio puede tardar más de un minuto. El pack se ha probado en Linux x64. Falta comprobarlo en Windows nativo y macOS.</p>
     </section>
     <section><h2>Entra al mundo</h2>
-      <p>Abre Multijugador, elige «Agregar servidor», pega <code>{siteConfig.java.host}</code> en la dirección y guarda. El puerto es el predeterminado de Java.</p>
+      <p>Abre Multijugador y elige «Pixel Play SMP». Si falla, prueba «Pixel Play SMP · Playit». También puedes agregar el servidor manualmente con la dirección <code>{siteConfig.java.host}</code>.</p>
       <p>Al entrar, escribe <code>/menu</code> o consulta la <Link href="/wiki">wiki del servidor</Link>. Si aparece un error, revisa <Link href="/soporte">Soporte</Link>.</p>
     </section>
   </main>;
