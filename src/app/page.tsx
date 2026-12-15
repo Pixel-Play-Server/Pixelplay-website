@@ -18,7 +18,7 @@ export default function HomePage() {
             </a>
             <Link className="game-button stone" href="/conectar/java">Cómo jugar</Link>
           </div>
-          <p className="pack-note">Lunar Universal · Experimental · <a href={modpack.curseforge} download aria-label="Descargar Lunar Universal para CurseForge">CurseForge (.zip)</a></p>
+          <p className="pack-note">Lunar Universal {modpack.version} · Experimental · <a href={modpack.curseforge} download aria-label="Descargar Lunar Universal para CurseForge">CurseForge (.zip)</a></p>
         </div>
       </section>
       <div className="bulletin">
