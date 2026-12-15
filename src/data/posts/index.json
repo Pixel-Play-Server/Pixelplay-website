@@ -1,6 +1,17 @@
 {
   "posts": [
     {
+      "id": "reapertura",
+      "tag": "Reapertura",
+      "title": "¡Al fin volvemos! PixelPlay SMP reabre el 16 de diciembre",
+      "date": "2026-12-15",
+      "dateLabel": "15 de diciembre de 2026",
+      "readTime": "1 min de lectura",
+      "excerpt": "El miércoles 16 a las 17:00 de Chile nos vemos en mc.pixelplay.gg. Ya puedes descargar el modpack y dejar tu perfil listo.",
+      "image": "/smp/panorama.webp",
+      "author": "Equipo de PixelPlay"
+    },
+    {
       "id": "0009",
       "tag": "Anuncio",
       "title": "Cierre temporal de PixelPlay",

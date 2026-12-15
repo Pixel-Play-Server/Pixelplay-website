@@ -20,15 +20,16 @@ export function AffiliateClaim({ affiliateSlug, streamerName }: Props) {
     try {
       const res = await fetch(`${API_BASE}/api/v1/affiliates/claim`, {
         method: "POST",
+        signal: AbortSignal.timeout(9000),
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ affiliate: affiliateSlug, username }),
       });
-      const data = (await res.json().catch(() => ({}))) as {
+      const data = (await res.json()) as {
         ok?: boolean;
         message?: string;
         error?: string;
       };
-      if (!res.ok || data.error) {
+      if (!res.ok || data.error || data.ok === false || (!data.ok && !data.message)) {
         setStatus("err");
         setMessage(data.error || data.message || "No se pudo reclamar");
         return;
@@ -37,7 +38,7 @@ export function AffiliateClaim({ affiliateSlug, streamerName }: Props) {
       setMessage(data.message || "¡Pixel+ activado por 1 día!");
     } catch {
       setStatus("err");
-      setMessage("Error de red. Probá de nuevo.");
+      setMessage("No se pudo confirmar la recompensa. Si ya enviaste tu solicitud, consulta a Soporte antes de repetirla.");
     }
   }
 
@@ -52,7 +53,7 @@ export function AffiliateClaim({ affiliateSlug, streamerName }: Props) {
           className="affiliate-claim-input"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          placeholder="Steve"
+          placeholder="Tu nombre de jugador"
           maxLength={16}
           autoComplete="off"
           spellCheck={false}
@@ -67,9 +68,9 @@ export function AffiliateClaim({ affiliateSlug, streamerName }: Props) {
         </button>
       </div>
       <p className="affiliate-claim-hint">
-        Tenés que estar <strong>conectado al server</strong> con ese nick.
-        Si cumple, vos y <strong>{streamerName}</strong> reciben{" "}
-        <strong>1 día de Pixel+</strong>. Un nick = un reclamo.
+        Una invitación por jugador nuevo.
+        Si se aprueba, tú y <strong>{streamerName}</strong> reciben{" "}
+        <strong>1 día de Pixel+</strong>.
       </p>
       {message ? (
         <p

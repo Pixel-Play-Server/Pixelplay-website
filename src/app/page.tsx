@@ -1,26 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ServerAddress } from "@/components/ServerAddress";
+import { Reopening } from "@/components/Reopening";
+import { modpack, reopening } from "@/lib/reopening";
 import { siteConfig } from "@/lib/config";
 
 export default function HomePage() {
   return (
     <main>
-      <section className="vista">
-        <Image src="/smp/valle.png" alt="" fill preload sizes="100vw" className="vista-art" />
-        <div className="bound intro">
-          <p className="eyebrow"><span className="signal" />Minecraft Java {siteConfig.java.versions} <span>·</span> NeoForge</p>
-          <h1>PixelPlay <em>SMP</em></h1>
-          <p className="lead">Helkovich y Los Randoms se disputan el servidor desde 2025. Construye una base, automatiza tu fábrica y elige a quién confiarle tus coordenadas.</p>
-          <div className="actions">
-            <Link className="action solid" href="/conectar/java">
-              <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden fill="currentColor"><path d="M1 1h3v2h3v2h3v2h3v1h2v2h-2v1h-3v2H7v2H4v2H1z"/></svg>
-              Cómo jugar
-            </Link>
-            <ServerAddress />
+      <section className="spawn">
+        <Image src="/smp/panorama.webp" alt="" fill unoptimized preload className="panorama" />
+        <div className="spawn-menu">
+          <h1 className="title-art"><Image src="/smp/pixelplay.png" alt="PixelPlay SMP" width={512} height={512} unoptimized preload /></h1>
+          <Reopening />
+          <div className="spawn-actions">
+            <a className="game-button" href={modpack.modrinth} download>
+              <svg width="21" height="21" viewBox="0 0 16 16" aria-hidden fill="currentColor"><path d="M6 1h4v6h4v2h-2v2h-2v2H6v-2H4V9H2V7h4zM1 13h2v1h10v-1h2v3H1z"/></svg>
+              Descargar modpack
+            </a>
+            <Link className="game-button stone" href="/conectar/java">Cómo jugar</Link>
           </div>
+          <p className="pack-note">Java {siteConfig.java.versions} · NeoForge · <a href={modpack.curseforge} download>Descargar para CurseForge</a></p>
         </div>
       </section>
+      <div className="bulletin">
+        <Link href={reopening.article} className="bound">
+          <span>Noticias</span><strong>PixelPlay SMP reabre el 16 de diciembre</strong>
+          <span>Leer anuncio</span>
+        </Link>
+      </div>
       <section className="bound explore">
         <div className="section-row">
           <h2>Guías del servidor</h2>

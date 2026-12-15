@@ -14,7 +14,7 @@ export async function generateMetadata({
   const { id } = await params;
   const post = await getPostById(id);
   if (!post) return { title: "Noticia" };
-  return { title: post.title, description: post.excerpt };
+  return { title: post.title, description: post.excerpt, openGraph: { title: post.title, description: post.excerpt, images: post.image ? [post.image] : [] } };
 }
 
 export default async function PostPage({

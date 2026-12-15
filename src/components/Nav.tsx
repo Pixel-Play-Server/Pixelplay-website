@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { siteConfig } from "@/lib/config";
+import { ServerAddress } from "./ServerAddress";
 
 const pages = [
   ["/", "Inicio"], ["/conectar/java", "Cómo jugar"], ["/wiki", "Wiki"],
-  ["/blackjack", "Blackjack"], ["/blog", "Blog"], ["/soporte", "Soporte"],
+  ["/blog", "Blog"], ["/patrocinadores", "Patrocinadores"],
 ];
 
 export function Nav() {
@@ -35,11 +35,7 @@ export function Nav() {
               aria-current={(url === "/" ? pathname === "/" : pathname.startsWith(url)) ? "page" : undefined}>{name}</Link>
           ))}
         </nav>
-        <a className="community" href={siteConfig.discord} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-          <svg width="22" height="18" viewBox="0 0 24 19" fill="currentColor" aria-hidden>
-            <path d="M20.3 1.6A19 19 0 0 0 15.6.1l-.6 1.3a18 18 0 0 0-6 0L8.4.1a19 19 0 0 0-4.7 1.5C.7 6 .1 10.5.3 14.8a19 19 0 0 0 5.8 3l1.3-2.1-1.9-1 .5-.4a14.4 14.4 0 0 0 12 0l.5.4-1.9 1 1.3 2.1a19 19 0 0 0 5.8-3c.2-4.3-.4-8.8-3.4-13.2ZM8 12.4c-1.2 0-2.1-1.1-2.1-2.5s.9-2.5 2.1-2.5 2.2 1.1 2.2 2.5S9.2 12.4 8 12.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.5s1-2.5 2.2-2.5 2.1 1.1 2.1 2.5-.9 2.5-2.1 2.5Z"/>
-          </svg>Discord
-        </a>
+        <ServerAddress />
       </div>
     </header>
   );

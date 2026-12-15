@@ -7,8 +7,8 @@ export function Footer() {
       <div className="bound">
         <p>© {new Date().getFullYear()} PixelPlay · Proyecto independiente de Mojang y Microsoft.</p>
         <nav aria-label="Otros enlaces">
-          <Link href="/afiliados">Afiliados</Link>
-          <Link href="/windows">Launcher</Link>
+          <Link href="/patrocinadores">Patrocinadores</Link>
+          <Link href="/blackjack">Blackjack</Link>
           <a href={siteConfig.tienda}>Tienda</a>
           <Link href="/soporte">Soporte</Link>
           <a href={siteConfig.discord}>Discord</a>

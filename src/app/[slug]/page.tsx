@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CopyField } from "@/components/CopyField";
+import Image from "next/image";
+import Link from "next/link";
+import { CopyTextButton } from "@/components/CopyIpButton";
 import { AffiliateClaim } from "@/components/AffiliateClaim";
 import {
   affiliateSlugs,
   displayName,
   getAffiliate,
 } from "@/lib/affiliates";
-import { siteConfig } from "@/lib/config";
+
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,8 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!af) return { title: "Afiliado" };
   const name = displayName(af);
   return {
-    title: `${name} · Stream afiliado`,
-    description: `Entrá a PixelPlay desde el stream de ${name} y ambos reciben 1 día de Pixel+.`,
+    title: `${name} · Patrocinador`,
+    description: `Entra a PixelPlay con la invitación de ${name} y ambos reciben 1 día de Pixel+.`,
   };
 }
 
@@ -32,59 +34,20 @@ export default async function AffiliatePage({ params }: Props) {
   if (!af) notFound();
 
   const name = displayName(af);
-  const skin = `https://mc-heads.net/body/${encodeURIComponent(af.minecraft)}/180`;
-  const avatar = `https://mc-heads.net/avatar/${encodeURIComponent(af.minecraft)}/64`;
-
   return (
-    <main className="wrap">
-      <section className="hero affiliate-hero">
-        <div className="badge">
-          <span className="dot" />
-          Stream afiliado
+    <main className="bound reading invite">
+      <Link className="text-link" href="/patrocinadores">Todos los patrocinadores</Link>
+      <div className="invite-layout">
+        <div className="player-stage">
+          <Image src={`/smp/skins/${af.minecraft}.png`} alt={`Skin de ${name}`} width={190} height={456} unoptimized />
         </div>
-        <div className="affiliate-head">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="affiliate-skin"
-            src={skin}
-            alt={`Skin de ${name}`}
-            width={120}
-            height={270}
-          />
-          <div>
-            <p className="affiliate-kicker">Invitado por</p>
-            <h1 className="affiliate-title">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={avatar} alt="" width={40} height={40} />
-              {name}
-            </h1>
-            <p>
-              Cada jugador nuevo que entre con este link le regala{" "}
-              <strong>1 día de Pixel+</strong> a <strong>{name}</strong> y se
-              queda con <strong>1 día de Pixel+</strong> también.
-            </p>
-          </div>
-        </div>
-
-        <div className="affiliate-steps panel">
-          <h2 className="section-title">Cómo funciona</h2>
-          <ol className="affiliate-ol">
-            <li>Copia la IP y entra al SMP con el modpack de Java.</li>
-            <li>Con ese mismo nick conectado, escribiló abajo y reclamá.</li>
-            <li>Listo: Pixel+ por 1 día para vos y para {name}.</li>
-          </ol>
-        </div>
-
-        <div className="panel">
-          <h2 className="section-title">IP del server</h2>
-          <CopyField value={siteConfig.java.host} label="Copiar IP Java" />
-        </div>
-
-        <div className="panel">
-          <h2 className="section-title">Reclamar recompensa</h2>
+        <section>
+          <p className="eyebrow">Invitación de</p>
+          <h1>{name}</h1>
+          <p>Si acabas de llegar, entra al SMP con <Link href="/conectar/java">el modpack de PixelPlay</Link>. Mantén el juego abierto mientras reclamas la invitación.</p>
+          <CopyTextButton variant="plain" className="copy-invite" label="Copiar enlace de invitación" text={`https://pixelplay.gg/${af.slug}`} />
           <AffiliateClaim affiliateSlug={af.slug} streamerName={name} />
-        </div>
-
+          <p className="support-note">Para problemas con la invitación, contacta a <Link href="/soporte">Soporte</Link> con el nombre de tu patrocinador.</p>
         {(af.twitch || af.kick || af.youtube) && (
           <div className="affiliate-links">
             {af.twitch ? (
@@ -104,7 +67,8 @@ export default async function AffiliatePage({ params }: Props) {
             ) : null}
           </div>
         )}
-      </section>
+        </section>
+      </div>
     </main>
   );
 }
