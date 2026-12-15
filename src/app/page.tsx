@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reopening } from "@/components/Reopening";
 import { modpack, reopening } from "@/lib/reopening";
+import { homeTitle, homeDescription, socialPreview } from "@/lib/social";
+
+export const metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { ...socialPreview, url: "https://www.pixelplay.gg/", title: homeTitle, description: homeDescription },
+};
 
 export default function HomePage() {
   return (
