@@ -6,7 +6,7 @@ export const reopening = {
   article: "/blog/reapertura",
 };
 
-const version = "0.0.17";
+const version = "0.0.18";
 const release = `https://github.com/Pixel-Play-Server/Pixelplay-website/releases/download/lunar-universal-1.21.1-${version}`;
 const pack = "Pixel-SMP-Lunar-Universal-1.21.1";
 

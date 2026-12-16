@@ -9,7 +9,7 @@ export default function ConectarJavaPage() {
   return <main className="bound reading manual">
     <p className="eyebrow">Minecraft Java · {siteConfig.java.versions}</p>
     <h1>Cómo jugar</h1>
-    <p className="summary">{modpack.paused ? "Descargas pausadas mientras corregimos un problema de conexión al servidor." : `Pixel SMP · Lunar Universal ${modpack.version} es un pack experimental para PC. Elige el archivo de tu launcher. Cada descarga pesa 423 MB.`}</p>
+    <p className="summary">{modpack.paused ? "Descargas pausadas mientras corregimos un problema de conexión al servidor." : `Pixel SMP · Lunar Universal ${modpack.version} es un pack experimental para PC. Elige el archivo de tu launcher. Cada descarga pesa 412 MB.`}</p>
     <div className="actions"><PackDownload className="action solid" launcher="modrinth">Modrinth (.mrpack)</PackDownload>
       <PackDownload className="action ip" launcher="curseforge">CurseForge (.zip)</PackDownload></div>
     <section><h2>Importa el modpack</h2>
