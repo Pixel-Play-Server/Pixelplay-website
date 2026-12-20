@@ -13,7 +13,7 @@ export default function ConectarJavaPage() {
     <div className="actions"><PackDownload className="action solid" launcher="modrinth">Modrinth (.mrpack)</PackDownload>
       <PackDownload className="action ip" launcher="curseforge">CurseForge (.zip)</PackDownload></div>
     <section><h2>Importa el modpack</h2>
-      <p>Crea un perfil nuevo e importa el archivo sin descomprimir. Modrinth App usa <code>.mrpack</code> y CurseForge usa <code>.zip</code>. Ambos incluyen CC: Tweaked, Advanced Peripherals y la integración de Lunar.</p>
+      <p>Crea un perfil nuevo e importa el archivo sin descomprimir. Modrinth App usa <code>.mrpack</code> y CurseForge usa <code>.zip</code>. Ambos incluyen Jade 15.11.0, CC: Tweaked, Advanced Peripherals y la integración de Lunar. Apunta a un bloque o una criatura para ver su información con Jade.</p>
       <p>Usa Java 21 de 64 bits y asigna 6 GB de RAM al juego. Deja vacíos los argumentos Java personalizados. Comprueba que el perfil use Minecraft {siteConfig.java.versions} y NeoForge {modpack.neoForge}.</p>
       <p>El primer inicio puede tardar más de un minuto. El pack se ha probado en Linux x64. Falta comprobarlo en Windows nativo y macOS.</p>
     </section>
