@@ -13,6 +13,7 @@ export type Affiliate = {
 const reserved = new Set([
   "blog",
   "wiki",
+  "vehiculos",
   "soporte",
   "conectar",
   "api",

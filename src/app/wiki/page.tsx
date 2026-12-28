@@ -8,7 +8,7 @@ export default function WikiPage() {
     <h1>Wiki del servidor</h1>
     <p className="summary">Si recién llegas, empieza por <Link href="/conectar/java">instalar el modpack y entrar al servidor</Link>. Una vez dentro, escribe <code>/menu</code> para orientarte.</p>
     <nav className="topics" aria-label="En esta página">
-      <a href="#bounty">Recompensas</a><a href="#industria">Industria</a><a href="#rangos">Rangos</a><a href="#casino">Casino</a>
+      <a href="#bounty">Recompensas</a><a href="#industria">Industria</a><a href="#vehiculos">Aviones y autos</a><a href="#rangos">Rangos</a><a href="#casino">Casino</a>
     </nav>
     <section id="bounty">
       <h2>Recompensas por jugador</h2>
@@ -21,6 +21,11 @@ export default function WikiPage() {
       <p>Prueba una línea sencilla de Create. Conecta una rueda hidráulica a una prensa con ejes y engranajes. Pon un depósito debajo de la prensa y coloca un lingote de hierro para obtener una lámina. Cuando necesites procesar más material, usa cintas para llevar los lingotes a la prensa.</p>
       <p>Con Mekanism, conecta un generador a una cámara de enriquecimiento para procesar minerales. En el visor de recetas JEI, pulsa <kbd>R</kbd> sobre un objeto para ver cómo se fabrica y <kbd>U</kbd> para ver sus usos.</p>
       <p>¿Te falta material? En <code>/orders</code> puedes elegir el objeto desde el catálogo, incluidos los de mods, y publicar cuánto pagas por él.</p>
+    </section>
+    <section id="vehiculos">
+      <h2>Aviones y autos</h2>
+      <p>Hay cazas, aviones, dirigibles y autos para armar pieza por pieza. La guía muestra la receta de cada modelo, el precio de sus piezas y los controles.</p>
+      <Link className="action solid" href="/vehiculos">Ver la guía de vehículos</Link>
     </section>
     <section id="rangos">
       <h2>Rangos y almacenamiento</h2>
